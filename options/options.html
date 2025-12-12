@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tagged Text Expander Options</title>
+    <style>
+        /* Basic CSS for readability - you can expand on this later */
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1, h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        form, #filter-section { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], textarea { width: 95%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 3px; }
+        textarea { resize: vertical; height: 80px; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+        .tag-pill { 
+            background-color: #e0f7fa; 
+            color: #006064; 
+            padding: 4px 8px; 
+            border-radius: 12px; 
+            font-size: 0.85em; 
+            white-space: nowrap; /* Prevents breaking tags */
+        }
+        .tag-pill:hover { opacity: 0.8; }
+        
+        /* Styles for Global Tag Management Section */
+        #tag-management-container ul { list-style-type: none; padding-left: 0; }
+        #tag-management-container li { 
+            margin-bottom: 10px; 
+            padding-bottom: 5px; 
+            border-bottom: 1px dotted #eee; 
+            display: flex;
+            align-items: center;
+        }
+        #tag-management-container .rename-input-group { 
+            display: flex; 
+            align-items: center; 
+        }
+        #tag-management-container input[type="text"] { 
+            width: 150px; 
+            padding: 5px; 
+            margin: 0 5px 0 0; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📝 Text Expander Management</h1>
+    <p>Manage your text expansion snippets and tags. Data is synced automatically via Firefox Sync.</p>
+
+    <h2 id="form-heading">➕ Add New Snippet</h2>
+    <form id="add-entry-form">
+        <input type="hidden" id="entry-id" value=""> 
+
+        <label for="trigger">Trigger Field (e.g., :addr, !sig)</label>
+        <input type="text" id="trigger" required 
+               placeholder="Must start with a unique character like : or !" 
+               title="The short text you type to trigger the expansion."
+               autocomplete="off" /> 
+        
+        <p id="conflict-status" style="color: orange; margin-top: 5px;"></p>
+        
+        <label for="replacement">Replacement Text</label>
+        <textarea id="replacement" required 
+                  placeholder="The full block of text or content to be inserted."
+                  autocomplete="off"></textarea>
+
+        <label for="tags">Tags</label>
+        <p style="font-size: 0.9em; margin: 5px 0 10px 0;">
+            Click on an existing tag below to select it, or enter new tags separated by commas.
+        </p>
+
+        <div id="suggested-tags-selection" class="tag-list" style="border: 1px dashed #ccc; padding: 10px; margin-bottom: 10px;">
+            <em>Loading existing tags...</em>
+        </div>
+
+        <input type="text" id="tags" autocomplete="off" 
+               placeholder="Enter new tags, separated by commas (e.g., finance, personal)"/>
+
+        <button type="submit" id="save-button">Save Snippet</button> 
+        <button type="button" id="cancel-edit-button" style="display:none; background-color: #6c757d;">Cancel Edit</button>
+        
+        <p id="save-status" style="color: green; margin-top: 10px;"></p>
+    </form>
+
+    <hr>
+
+    <h2>🏷️ Filter Snippets by Tag</h2>
+    <div id="filter-section">
+        <p>Select tags to filter the list below. Only snippets matching **all** selected tags will be shown.</p>
+        <div id="all-available-tags" class="tag-list">
+            <em>Loading tags...</em>
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>📋 Saved Snippets</h2>
+    <table id="entries-table">
+        <thead>
+            <tr>
+                <th>Trigger</th>
+                <th>Tags</th>
+                <th>Replacement Preview</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="entries-body">
+            </tbody>
+    </table>
+
+    <hr>
+
+    <h2>🏷️ Global Tag Management</h2>
+    <p>View all existing unique tags and rename them. Renaming a tag affects all snippets using it.</p>
+    
+    <div id="tag-management-container">
+        <em>No tags found yet.</em>
+    </div>
+
+    <script src="options.js"></script>
+
+</body>
+</html>
